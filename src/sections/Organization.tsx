@@ -6,19 +6,19 @@ import { UsersRound } from "lucide-react";
 
 export default function Organization() {
   return (
-    <section id="pengurus" className="py-24 bg-slate-900 relative">
+    <section id="pengurus" className="py-24 bg-transparent relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Title */}
         <div className="text-center max-w-3xl mx-auto mb-20 space-y-4">
-          <span className="text-xs font-bold text-secondary-sky-light uppercase tracking-widest px-3 py-1.5 rounded-full bg-slate-950 border border-white/5 flex items-center gap-1.5 w-fit mx-auto">
+          <span className="text-xs font-bold text-secondary-sky-light uppercase tracking-widest px-3 py-1.5 rounded-full bg-slate-200 dark:bg-slate-950 border border-slate-300/50 dark:border-white/5 flex items-center gap-1.5 w-fit mx-auto">
             <UsersRound className="w-3.5 h-3.5 text-accent-orange" />
             Struktur Organisasi
           </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
             Pengurus Inti & Koordinator Divisi
           </h2>
-          <p className="text-slate-400 font-medium text-sm leading-relaxed">
+          <p className="text-slate-555 dark:text-slate-400 font-medium text-sm leading-relaxed">
             Sinergi pemuda profesional yang berdedikasi tinggi untuk memimpin, melayani, dan merealisasikan program kerja Karang Taruna Safira Mangesti Raya.
           </p>
         </div>
@@ -32,10 +32,10 @@ export default function Organization() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: index * 0.08 }}
-              className="group glass-card rounded-2xl overflow-hidden border border-white/10 shadow-lg text-center"
+              className="group glass-card rounded-2xl overflow-hidden border border-slate-200 dark:border-white/10 shadow-lg text-center"
             >
               {/* Photo Wrapper with Overflow Hidden for internal zoom */}
-              <div className="relative aspect-[1/1.15] overflow-hidden bg-slate-850">
+              <div className="relative aspect-[1/1.15] overflow-hidden bg-slate-100 dark:bg-slate-850">
                 <img
                   src={staf.imageUrl}
                   alt={staf.name}
@@ -80,8 +80,8 @@ export default function Organization() {
                 <span className="text-[9px] font-extrabold uppercase tracking-widest text-secondary-sky-light px-2.5 py-1 rounded-full bg-secondary-sky/5 border border-secondary-sky/10 inline-block mb-2.5">
                   {staf.division}
                 </span>
-                <h3 className="text-white font-bold text-base leading-tight mb-1">{staf.name}</h3>
-                <p className="text-slate-400 text-xs font-semibold leading-normal">{staf.role}</p>
+                <h3 className="text-slate-900 dark:text-white font-bold text-base leading-tight mb-1">{staf.name}</h3>
+                <p className="text-slate-500 dark:text-slate-400 text-xs font-semibold leading-normal">{staf.role}</p>
               </div>
             </motion.div>
           ))}
