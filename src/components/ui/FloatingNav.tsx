@@ -4,12 +4,10 @@ import React from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useTheme } from "@/components/ThemeProvider";
-import { Home, Compass, Trophy, CalendarDays, Image, UsersRound, Sun, Moon } from "lucide-react";
+import { Home, Compass, Trophy, CalendarDays, Image, UsersRound } from "lucide-react";
 
 export default function FloatingNav() {
   const pathname = usePathname();
-  const { theme, toggleTheme } = useTheme();
 
   const navItems = [
     { name: "Beranda", href: "/", icon: Home },
@@ -63,18 +61,6 @@ export default function FloatingNav() {
             );
           })}
         </div>
-
-        <div className="w-px h-6 bg-slate-200 dark:bg-white/10 mx-1.5" />
-
-        {/* Theme Toggle Button */}
-        <motion.button
-          whileTap={{ scale: 0.9 }}
-          onClick={toggleTheme}
-          className="w-8 h-8 rounded-full flex items-center justify-center bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-yellow-400 border border-slate-200/50 dark:border-white/5 transition-all shadow-sm cursor-pointer"
-          aria-label="Toggle theme"
-        >
-          {theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-        </motion.button>
       </motion.div>
     </div>
   );
