@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
+import { ThemeProvider } from "@/components/ThemeProvider";
+import FloatingNav from "@/components/ui/FloatingNav";
+import SparklesCore from "@/components/ui/SparklesCore";
+import Footer from "@/components/Footer";
 
 const jakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -17,13 +21,20 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
-  }: Readonly<{
-    children: React.ReactNode;
-  }>) {
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
-    <html lang="id" className="scroll-smooth">
-      <body className={`${jakartaSans.variable} font-sans antialiased`}>
-        {children}
+    <html lang="id" className="scroll-smooth" style={{ colorScheme: "dark" }}>
+      <body className={`${jakartaSans.variable} font-sans antialiased bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-300 relative min-h-screen flex flex-col justify-between`}>
+        <ThemeProvider>
+          <SparklesCore />
+          <FloatingNav />
+          <div className="flex-1 w-full pt-28">
+            {children}
+          </div>
+          <Footer />
+        </ThemeProvider>
       </body>
     </html>
   );
